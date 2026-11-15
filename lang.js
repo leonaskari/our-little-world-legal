@@ -1,7 +1,8 @@
 // Our Tiny Planet: the website's languages. Two small jobs, both extra (the
 // pages and the language menu work without scripts):
 //  1. On the English home page only, a first visit from a browser set to one
-//     of our other languages goes to that language's home page.
+//     of our other languages goes to that language's home page. The same on
+//     the English join page (a partner's invite), keeping its ?c=CODE.
 //  2. Choosing a language in the menu remembers it (one localStorage key,
 //     "otp-lang"), so the English home page never sends you away again.
 // No third-party scripts; nothing else is stored.
@@ -35,7 +36,9 @@
   // Coming from one of our own pages (for example the English link in the
   // menu) means the visitor is already where they want to be.
   const fromHere = document.referrer && document.referrer.indexOf(location.origin + '/') === 0;
-  if (home && !bot && !fromHere && !location.search && !location.hash) {
+  const join = root.dataset.lang === 'en' && root.dataset.page === 'join';
+  if ((home && !location.search && !location.hash) || join) {
+    if (bot || fromHere) return enhanceLater();
     const chosen = read();
     let target = chosen && (chosen === 'en' || FOLDERS.includes(chosen)) ? chosen : null;
     if (!target) {
@@ -46,13 +49,20 @@
       }
     }
     if (target && target !== 'en') {
-      location.replace(target + (location.protocol === 'file:' ? '/index.html' : '/'));
+      const index = location.protocol === 'file:' ? '/index.html' : '/';
+      if (join) location.replace('../' + target + '/join' + index + location.search);
+      else location.replace(target + index);
       return;
     }
   }
+  enhanceLater();
 
   // ------------------------------------------------------------ 2. the menu
-  const enhance = () => {
+  function enhanceLater() {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
+    else enhance();
+  }
+  function enhance() {
     document.querySelectorAll('details.lang').forEach((menu) => {
       menu.querySelectorAll('a[data-l]').forEach((a) => a.addEventListener('click', () => save(a.dataset.l)));
       menu.addEventListener('keydown', (e) => {
@@ -68,7 +78,5 @@
         if (!menu.contains(e.target)) menu.open = false;
       });
     });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
-  else enhance();
+  }
 })();

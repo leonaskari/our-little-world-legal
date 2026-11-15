@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB" data-lang="en" data-page="404">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Our Tiny Planet</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#110a18">
+<!-- GitHub Pages serves this for any address it has no page for, so its links start at the
+     site root. A partner's join link in its path form (/join/CODE, or /de/join/CODE) is sent
+     on to the join page with the code in the query (/join/?c=CODE), which that page reads. -->
+<script>
+  (() => {
+    const m = location.pathname.match(/^\/(?:([a-z]{2}(?:-[a-z]{4})?)\/)?join\/([A-Za-z0-9]{4,12})\/?$/);
+    if (m) location.replace('/' + (m[1] ? m[1] + '/' : '') + 'join/?c=' + m[2].toUpperCase());
+  })();
+</script>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css?v=20261105">
+<link rel="stylesheet" href="/site.css?v=20261103">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.png" alt="" width="30" height="30">Our Tiny Planet</a>
+</header>
+<main>
+  <section class="wl-page">
+    <div class="card">
+      <img class="planet small" src="/img/icon.png?v=20261025" alt="" width="112" height="112">
+      <h1>Lost in space</h1>
+      <p>There's no page at this address. It may have moved, or the link was copied only in part.</p>
+      <a class="ghost" href="/">Back to Our Tiny Planet</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

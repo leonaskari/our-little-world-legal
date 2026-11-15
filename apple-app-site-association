@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["2DCF4AH9UN.com.leonaskari.ourHouse"],
+        "components": [
+          { "/": "/join", "comment": "A partner's join link: /join/?c=CODE" },
+          { "/": "/join/*", "comment": "Also /join/CODE" }
+        ],
+        "appID": "2DCF4AH9UN.com.leonaskari.ourHouse",
+        "paths": ["/join", "/join/*"]
+      }
+    ]
+  }
+}
