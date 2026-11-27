@@ -555,6 +555,16 @@ h1, h2, h3, .lede { overflow-wrap: break-word; }
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 
+/* Hindi: Fraunces and Nunito Sans have no Devanagari, so headings name good Devanagari system
+   faces before the generic fallback; and the vowel signs reach above and below the line, so
+   tight heading line heights get more room. */
+:lang(hi) :is(h1, h2, h3, .headline) {
+  font-family: Fraunces, "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", Georgia, sans-serif;
+  line-height: 1.35;
+}
+/* Spacing out Devanagari letters breaks the vowel signs off their letters. */
+:lang(hi) :is(.kicker, .tag, .tb-title, .eyebrow, .prose th, .share-line span, .toc h2) { letter-spacing: normal; }
+
 /* Free tools box, under the hero waitlist */
 .tools-box {
   max-width: 540px;

@@ -10,7 +10,7 @@
   const KEY = 'otp-lang';
   // Folder per language ("" is English, at the root).
   const FOLDERS = ['ja', 'de', 'fr', 'es', 'pt', 'ar', 'ko', 'zh-hant', 'it', 'zh-hans', 'tr', 'id',
-    'ru', 'pl', 'th', 'vi', 'nl', 'sv', 'da', 'nb', 'fi', 'uk'];
+    'ru', 'pl', 'th', 'vi', 'nl', 'sv', 'da', 'nb', 'fi', 'uk', 'hi'];
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch { /* private mode: fine */ } };
 
